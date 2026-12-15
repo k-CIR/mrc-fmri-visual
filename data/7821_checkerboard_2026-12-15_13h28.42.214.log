@@ -1,0 +1,11 @@
+1.2942 	WARNING 	Monitor specification not found. Creating a temporary one...
+1.3013 	WARNING 	User requested fullscreen with size [800 600], but screen is actually [2560, 1440]. Using actual size
+1.3710 	INFO 	Using renderer 'Intel(R) Graphics' for graphics
+1.3711 	INFO 	OpenGL version supported by driver is 4..
+3.4468 	EXP 	Created window1 = Window(allowGUI=True, allowStencil=False, autoLog=True, backendConf=UNKNOWN, backgroundFit=<method-wrapper '__getattribute__' of attributeSetter object at 0x000002237276EEF0>, backgroundImage=<method-wrapper '__getattribute__' of attributeSetter object at 0x000002237276EE90>, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([-1, -1, -1]), colorSpace='rgb', depthBits=8, fullscr=True, gamma=None, gammaErrorPolicy='raise', infoMsg=UNKNOWN, lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x0000022372866200>, multiSample=False, name='window1', numSamples=2, pos=(0, 0), screen=0, size=array([2560, 1440]), stencilBits=0, stereo=False, title='PsychoPy', units='height', useFBO=False, useRetina=False, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+3.4468 	EXP 	window1: backgroundImage = None
+3.4469 	EXP 	window1: backgroundFit = 'cover'
+3.5121 	EXP 	Created unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='', fontFiles=[], height=np.float64(0.029999999999999995), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='Waiting for start trigger (press S)...', units='height', win=Window(...), wrapWidth=1)
+4.2752 	DATA 	Scanner trigger received (source=keyboard)
+364.3578 	INFO 	saved data to 'data\\7821_checkerboard_2026-12-15_13h28.42.214.csv'
+364.3657 	INFO 	saved data to data\7821_checkerboard_2026-12-15_13h28.42.214.psydat
