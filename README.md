@@ -1,20 +1,15 @@
 # Checkerboard task
 
-PsychoPy task script for fMRI scanning sessions: a full-field,
+PsychoPy script for fMRI: a full-field,
 contrast-reversing checkerboard visual localizer: alternating OFF
-(fixation only) / ON (flickering checkerboard) blocks, 6 cycles,
-30s/block, exactly 6 minutes. See `checkerboard_task.py` for the full
-implementation and timing parameters.
+(fixation only) / ON (flickering checkerboard) blocks. Default is 6 cycles,
+30s/block, exactly 6 minutes. See `checkerboard_task.py` for the
+implementation and parameters.
 
 ## Installation
 
-This task requires [PsychoPy](https://www.psychopy.org/) and a couple of
-small dependencies, listed in `requirements.txt`. The PsychoPy version is
-pinned (`psychopy==2026.2.5`) for reproducibility - the script was written
-and tested against this version, and PsychoPy has a history of breaking
-changes between releases, so pinning avoids behavior/timing drift on a
-fresh install. Bump the pin deliberately (and re-test) if you need a newer
-PsychoPy. The recommended way to set this up is a dedicated
+This task requires [PsychoPy](https://www.psychopy.org/) and a couple of dependencies, listed in `requirements.txt`. The PsychoPy version is
+pinned (`psychopy==2026.2.5`) for reproducibility. The recommended way to set this up is a dedicated
 [conda](https://docs.conda.io/) environment.
 
 1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or
@@ -31,15 +26,6 @@ PsychoPy. The recommended way to set this up is a dedicated
    ```
    pip install -r requirements.txt
    ```
-   > PsychoPy has many dependencies (wxPython, pyglet, etc.) and installing
-   > it via `pip` inside a conda env is the standard approach. If you hit
-   > build errors for `wxPython` on Linux, install it from conda-forge
-   > first: `conda install -c conda-forge wxpython`, then re-run the
-   > `pip install` above.
-4. Verify the install:
-   ```
-   python -c "import psychopy; import serial; import numpy; print('OK')"
-   ```
 
 ## Running
 
@@ -50,56 +36,25 @@ python checkerboard_task.py
 
 A dialog box asks for the participant ID and session number before the
 task window opens. The task then waits for a scanner start trigger
-(keyboard key `s`, or a serial trigger on `COM3` at `57600` baud) before
+(keyboard key `s`, or a serial trigger pulse from the scanner on `COM3`
+at 57600 baud - matches `TRIGGER_BAUD` in `nback_task.py`) before
 stimulus timing begins, falling back to keyboard-only triggering if the
 serial port can't be opened - no scanner hardware is required to test the
-task. Press `escape` at any time to stop early; whatever blocks have been
-completed so far are still saved (see Output below).
+task. Press `escape` at any time to stop early.
 
-## What it's for
+## Usage
 
-Unlike `nback` (a cognitive working-memory task requiring attention and
-button responses), this is a **passive visual localizer** - its only job
-is to reliably drive a strong BOLD response in early visual cortex. A
-high-contrast, rapidly flickering checkerboard is one of the most robust
-stimuli known in fMRI: it produces an unusually strong, reliable response
-compared to almost any other stimulus. This is useful for:
+This is a **passive visual localizer** to reliably drive a strong BOLD response in early visual cortex by presenting a
+high-contrast, rapidly flickering checkerboard. 
 
-1. **Scanner/pipeline sanity check** - if a flickering checkerboard
-   doesn't produce clear visual-cortex activation (ON > OFF), something
-   is wrong with the setup (stimulus timing, subject not looking at the
-   screen, trigger/timing misalignment, coil placement, etc.) before you
-   even look at the "real" experimental data.
-2. **Subject-specific ROI definition** - gives a reliable,
+This is useful for:
+
+1. **Subject-specific ROI definition** - gives a reliable,
    individually-localized patch of visual cortex to use as a region of
-   interest in other analyses.
-3. **HRF characterization** - the response is strong and reproducible
+   interest or seed region.
+2. **HRF characterization** - the response is strong and reproducible
    enough to estimate/sanity-check the hemodynamic response function per
-   subject or per scanner.
-
-## Why the specific design choices
-
-- **Block design, not event-related** (6 cycles of 30s OFF + 30s ON):
-  maximizes SNR for a simple "is this region active or not" question -
-  sustained 30s blocks let the slow BOLD response fully rise and plateau,
-  making the ON/OFF contrast large and easy to detect even with modest
-  data/power.
-- **8Hz reversal rate** (`REVERSAL_HZ`): checkerboard contrast-reversal
-  around 4-8Hz empirically produces near-maximal V1 BOLD response - a
-  long-established standard in the literature, not arbitrary.
-- **Full-field 8x8 pattern**, not a wedge/ring: this localizes visual
-  cortex generally, rather than doing retinotopic mapping (which would
-  need wedges/rings at different positions to map the visual field onto
-  cortex point-by-point).
-- **Central fixation cross present during both ON and OFF blocks**: keeps
-  the participant's eyes anchored centrally throughout, so the ON/OFF
-  contrast isolates the checkerboard's effect rather than being
-  confounded by eye movements or by the fixation dot itself
-  appearing/disappearing.
-- **No task, no response required**: purely passive viewing, which is the
-  point - it isolates pure visual-sensory-driven activity without
-  decision-making, working-memory, or motor-response confounds (unlike
-  `nback`).
+   subject.
 
 ## Output
 
